@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Soulmate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#120914;
+      --bg2:#2b0f1f;
+      --pink:#ff5fa2;
+      --rose:#ff2f6d;
+      --gold:#ffd27d;
+      --text:#fff7fb;
+      --glass:rgba(255,255,255,.08);
+      --border:rgba(255,255,255,.18);
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Poppins,sans-serif;overflow:hidden;background:
+      radial-gradient(circle at top, #3a1230 0%, var(--bg2) 35%, var(--bg1) 100%);color:var(--text)}
+    .stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+    .star,.heart{
+      position:absolute;opacity:.9;filter:drop-shadow(0 0 10px rgba(255,95,162,.55));
+      animation: floatUp linear forwards
+    }
+    .star{width:3px;height:3px;background:#fff;border-radius:50%}
+    .heart{width:16px;height:16px;background:var(--pink);transform:rotate(45deg)}
+    .heart:before,.heart:after{
+      content:"";position:absolute;width:16px;height:16px;background:inherit;border-radius:50%
+    }
+    .heart:before{left:-8px;top:0}
+    .heart:after{left:0;top:-8px}
+    @keyframes floatUp{
+      from{transform:translateY(110vh) scale(var(--s)) rotate(45deg);opacity:0}
+      10%{opacity:1}
+      to{transform:translateY(-15vh) scale(var(--s)) rotate(45deg);opacity:0}
+    }
+    .wrap{
+      position:relative;z-index:2;min-height:100%;display:grid;place-items:center;padding:24px;text-align:center
+    }
+    .card{
+      width:min(920px,96vw);padding:34px 24px;border-radius:30px;
+      background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.06));
+      border:1px solid var(--border);backdrop-filter:blur(16px);box-shadow:var(--shadow)
+    }
+    .title{
+      font-size:clamp(2rem,5vw,4.8rem);line-height:1.02;margin:0 0 10px;font-weight:800;
+      background:linear-gradient(90deg,#fff,#ffd7e8,#ff6ba8,#fff);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      animation: glow 2.8s ease-in-out infinite
+    }
+    @keyframes glow{
+      0%,100%{filter:drop-shadow(0 0 0 rgba(255,95,162,.1))}
+      50%{filter:drop-shadow(0 0 24px rgba(255,95,162,.45))}
+    }
+    .subtitle{font-size:clamp(1rem,2.4vw,1.35rem);opacity:.95;margin:0 0 26px}
+    .letter{
+      min-height:140px;font-size:clamp(1rem,2vw,1.2rem);line-height:1.8;
+      max-width:760px;margin:0 auto 24px;color:#fff8fc
+    }
+    .name{color:var(--gold);font-weight:700}
+    .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+    button{
+      appearance:none;border:0;cursor:pointer;border-radius:999px;padding:14px 24px;
+      font-weight:700;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--rose),#ff7aa8);
+      box-shadow:0 12px 30px rgba(255,47,109,.28);transition:.25s transform,.25s filter
+    }
+    button:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.05)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,.22);box-shadow:none}
+    .final{
+      display:none;margin-top:18px;padding:18px 16px;border-radius:22px;
+      background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)
+    }
+    .big{
+      font-size:clamp(1.5rem,4vw,3rem);font-weight:800;margin:0 0 8px;color:#fff
+    }
+    .tiny{opacity:.9;margin:0}
+    .fadeIn{animation:fadeIn 1s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .pulse{animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{50%{transform:scale(1.06)}}
+    .progress{
+      width:min(520px,92%);height:10px;background:rgba(255,255,255,.12);border-radius:999px;margin:0 auto 20px;overflow:hidden
+    }
+    .bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:999px;transition:width .5s ease}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="hearts"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <h1 class="title">For My Soulmate</h1>
+      <p class="subtitle">A little universe made with love, just for you.</p>
+
+      <div class="progress"><div class="bar" id="bar"></div></div>
+
+      <div class="letter" id="letter"></div>
+
+      <div class="btns">
+        <button id="startBtn">Open My Heart</button>
+        <button id="moreBtn" class="ghost" style="display:none;">One More Surprise</button>
+      </div>
+
+      <div class="final" id="finalBox">
+        <p class="big pulse">You are my favorite forever. 💖</p>
+        <p class="tiny">If love could be turned into light, this whole sky would be glowing because of you.</p>
+      </div>
+    </div>
+  </div>
+
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/11/22/audio_7c4d9c7e3b.mp3?filename=soft-piano-love-ambient-139451.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const name = "Your Name Here";
+    const letterText =
+      `My beautiful ${name},<br><br>
+      You make ordinary days feel magical, and you make my heart feel safe, calm, and alive.<br>
+      I just wanted to create something special for you — something soft, romantic, and unforgettable.<br>
+      You are not just someone I love. You are my peace, my smile, and my favorite place to be.<br><br>
+      Tonight, this little world exists only to say one thing: I adore you more than words can hold.`;
+
+    const stars = document.querySelector('.stars');
+    const hearts = document.querySelector('.hearts');
+    const letter = document.getElementById('letter');
+    const startBtn = document.getElementById('startBtn');
+    const moreBtn = document.getElementById('moreBtn');
+    const finalBox = document.getElementById('finalBox');
+    const bar = document.getElementById('bar');
+    const music = document.getElementById('music');
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    function spawnParticles(){
+      for(let i=0;i<80;i++){
+        const s = document.createElement('div');
+        s.className = 'star';
+        s.style.left = rand(0,100) + 'vw';
+        s.style.top = rand(0,100) + 'vh';
+        s.style.animationDuration = rand(6,14) + 's';
+        s.style.opacity = rand(.2,.9);
+        stars.appendChild(s);
+      }
+      setInterval(() => {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.style.left = rand(0,100) + 'vw';
+        h.style.bottom = '-20px';
+        h.style.setProperty('--s', rand(.6,1.5));
+        h.style.animationDuration = rand(7,13) + 's';
+        h.style.opacity = rand(.35,.85);
+        hearts.appendChild(h);
+        setTimeout(() => h.remove(), 14000);
+      }, 650);
+    }
+
+    async function typeWrite(html, speed=22){
+      letter.innerHTML = '';
+      const temp = document.createElement('div');
+      temp.innerHTML = html;
+      const text = temp.innerText;
+      for(let i=0;i<=text.length;i++){
+        letter.innerText = text.slice(0,i);
+        await new Promise(r => setTimeout(r, speed));
+      }
+      letter.innerHTML = html;
+    }
+
+    startBtn.addEventListener('click', async () => {
+      startBtn.style.display = 'none';
+      moreBtn.style.display = 'inline-block';
+      finalBox.style.display = 'block';
+      bar.style.width = '100%';
+      try { await music.play(); } catch(e) {}
+      await typeWrite(letterText, 18);
+      finalBox.classList.add('fadeIn');
+    });
+
+    moreBtn.addEventListener('click', () => {
+      finalBox.classList.toggle('pulse');
+      bar.style.width = bar.style.width === '100%' ? '72%' : '100%';
+      letter.innerHTML = `${letterText}<br><br><strong style="color:#ffd27d">Happy to love you. Happy to choose you. Happy to be yours.</strong>`;
+    });
+
+    spawnParticles();
+  </script>
+</body>
+</html>
